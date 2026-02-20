@@ -1,10 +1,11 @@
 import { Event } from "../data/events";
+import EventCard from "./EventCard";
 
 interface EventListProps {
   events: Event[];
 }
 
-export function EventList({ events }: EventListProps) {
+export default function EventList({ events }: EventListProps) {
   if (!events || events.length === 0) {
     return <p>No events available.</p>;
   }
@@ -12,7 +13,7 @@ export function EventList({ events }: EventListProps) {
   return (
     <div className="event-list">
       {events.map((event) => (
-        <h2>{event.title}</h2>
+        <EventCard key={event.id} event={event} />
       ))}
     </div>
   );

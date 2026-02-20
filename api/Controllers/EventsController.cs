@@ -45,7 +45,7 @@ public class EventsController : ControllerBase
             Title = "Columbus Crew vs. FC Cincinnati",
             Date = "2026-05-09",
             Location = "Lower.com Field, Columbus, OH",
-            Description = "High-stakes MLS matchup in downtown Columbus with one of the league's best atmospheres.",
+            Description = "High-stakes MLS matchup in downtown Columbus.",
             AvailableTickets = 210,
             Price = 55
         },
@@ -55,7 +55,7 @@ public class EventsController : ControllerBase
             Title = "Summer Concert Night: Indie on the Scioto",
             Date = "2026-07-18",
             Location = "Scioto Mile, Columbus, OH",
-            Description = "Outdoor concert featuring regional indie and alternative artists along the downtown riverfront.",
+            Description = "Outdoor concert featuring regional indie artists.",
             AvailableTickets = 300,
             Price = 40
         },
@@ -65,15 +65,27 @@ public class EventsController : ControllerBase
             Title = "Columbus Food Truck Festival",
             Date = "2026-06-21",
             Location = "Columbus Commons, Columbus, OH",
-            Description = "A citywide favorite with dozens of local food trucks, live music, and family-friendly activities.",
+            Description = "Local food trucks, live music, and activities.",
             AvailableTickets = 250,
             Price = 20
         }
     };
 
     // GET api/events
-
+    [HttpGet]
+    public IActionResult GetAllEvents()
+    {
+        return Ok(_events);
+    }
 
     // GET api/events/{id}
+    [HttpGet("{id}")]
+    public IActionResult GetEventById(int id)
+    {
+        var ev = _events.FirstOrDefault(e => e.Id == id);
+        if (ev == null)
+            return NotFound(new { message = "Event not found" });
 
+        return Ok(ev);
+    }
 }
